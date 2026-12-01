@@ -1,906 +1,906 @@
 <?xml version="1.0" encoding="UTF-8"?>
-<robot generator="Robot 7.1.1 (Python 3.12.16 on linux)" generated="2026-11-30T14:13:13.796096" rpa="false" schemaversion="5">
+<robot generator="Robot 7.1.1 (Python 3.12.16 on linux)" generated="2026-12-01T21:49:14.238795" rpa="false" schemaversion="5">
 <suite id="s1" name="E2E" source="/home/runner/work/cybersecurity-prep-project/cybersecurity-prep-project/tests/e2e">
 <kw name="Stack Must Be Healthy" owner="EcommerceLibrary" type="SETUP">
-<msg time="2026-11-30T14:13:13.874933" level="INFO">HTTP Request: GET http://localhost:8000/health "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:13.880777" level="INFO">HTTP Request: GET http://localhost:8080/health "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.340231" level="INFO">HTTP Request: GET http://localhost:8000/health "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.348048" level="INFO">HTTP Request: GET http://localhost:8080/health "HTTP/1.1 200 OK"</msg>
 <doc>Skip the suite when API or web health endpoints are unreachable.</doc>
-<status status="PASS" start="2026-11-30T14:13:13.867416" elapsed="0.013582"/>
+<status status="PASS" start="2026-12-01T21:49:14.331118" elapsed="0.017229"/>
 </kw>
 <suite id="s1-s1" name="Access Control Negative" source="/home/runner/work/cybersecurity-prep-project/cybersecurity-prep-project/tests/e2e/access_control_negative.robot">
 <test id="s1-s1-t1" name="Cross Tenant Catalog Access Is Denied" line="6">
 <kw name="Get Current User Profile" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:13.935982" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:13.939396" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:13.939645" level="INFO">${owner} = {'id': 4, 'email': 'owner2@example.com', 'role': 'store_owner', 'full_name': 'Owen Owner', 'store_id': 2}</msg>
+<msg time="2026-12-01T21:49:14.412360" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.416537" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.416803" level="INFO">${owner} = {'id': 4, 'email': 'owner2@example.com', 'role': 'store_owner', 'full_name': 'Owen Owner', 'store_id': 2}</msg>
 <var>${owner}</var>
 <arg>store_owner_secondary</arg>
-<status status="PASS" start="2026-11-30T14:13:13.882716" elapsed="0.056953"/>
+<status status="PASS" start="2026-12-01T21:49:14.350581" elapsed="0.066250"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:13.939993" level="INFO">${owner_store} = 2</msg>
+<msg time="2026-12-01T21:49:14.417246" level="INFO">${owner_store} = 2</msg>
 <var>${owner_store}</var>
 <arg>${owner}[store_id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:13.939826" elapsed="0.000180"/>
+<status status="PASS" start="2026-12-01T21:49:14.417036" elapsed="0.000230"/>
 </kw>
 <kw name="List Stores For Persona" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:13.993364" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:13.998552" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:13.998789" level="INFO">${stores} = [{'id': 1, 'public_id': 'ed52fba1-9771-4570-853c-9025adc6f5bb', 'name': 'Northwind Outfitters', 'owner_user_id': 3}, {'id': 2, 'public_id': '400b54eb-53d0-4ad1-b62a-109793ad4e39', 'name': 'Contoso Gad...</msg>
+<msg time="2026-12-01T21:49:14.477611" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.484101" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.484376" level="INFO">${stores} = [{'id': 1, 'public_id': '95e34cda-17f4-4a81-b8b0-43f413c0d11d', 'name': 'Northwind Outfitters', 'owner_user_id': 3}, {'id': 2, 'public_id': '026d3144-a883-4c94-b673-3216302450a5', 'name': 'Contoso Gad...</msg>
 <var>${stores}</var>
 <arg>admin</arg>
-<status status="PASS" start="2026-11-30T14:13:13.940067" elapsed="0.058741"/>
+<status status="PASS" start="2026-12-01T21:49:14.417350" elapsed="0.067050"/>
 </kw>
 <for flavor="IN">
 <iter>
 <if>
 <branch type="IF" condition="${store}[id] != ${owner_store}">
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:13.999484" level="INFO">${foreign_id} = 1</msg>
+<msg time="2026-12-01T21:49:14.485289" level="INFO">${foreign_id} = 1</msg>
 <var>${foreign_id}</var>
 <arg>${store}[id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:13.999366" elapsed="0.000131"/>
+<status status="PASS" start="2026-12-01T21:49:14.485125" elapsed="0.000185"/>
 </kw>
 <break>
-<status status="PASS" start="2026-11-30T14:13:13.999538" elapsed="0.000053"/>
+<status status="PASS" start="2026-12-01T21:49:14.485361" elapsed="0.000044"/>
 </break>
-<status status="PASS" start="2026-11-30T14:13:13.999172" elapsed="0.000443"/>
+<status status="PASS" start="2026-12-01T21:49:14.484834" elapsed="0.000603"/>
 </branch>
-<status status="PASS" start="2026-11-30T14:13:13.999155" elapsed="0.000476"/>
+<status status="PASS" start="2026-12-01T21:49:14.484814" elapsed="0.000650"/>
 </if>
-<var name="${store}">{'id': 1, 'public_id': 'ed52fba1-9771-4570-853c-9025adc6f5bb', 'name': 'Northwind Outfitters', 'owner_user_id': 3}</var>
-<status status="PASS" start="2026-11-30T14:13:13.999123" elapsed="0.000529"/>
+<var name="${store}">{'id': 1, 'public_id': '95e34cda-17f4-4a81-b8b0-43f413c0d11d', 'name': 'Northwind Outfitters', 'owner_user_id': 3}</var>
+<status status="PASS" start="2026-12-01T21:49:14.484770" elapsed="0.000725"/>
 </iter>
 <var>${store}</var>
 <value>@{stores}</value>
-<status status="PASS" start="2026-11-30T14:13:13.998891" elapsed="0.000783"/>
+<status status="PASS" start="2026-12-01T21:49:14.484494" elapsed="0.001034"/>
 </for>
 <kw name="List Products For Store" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.002400" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 403 Forbidden"</msg>
+<msg time="2026-12-01T21:49:14.489348" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 403 Forbidden"</msg>
 <arg>store_owner_secondary</arg>
 <arg>${foreign_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:13.999731" elapsed="0.002812"/>
+<status status="PASS" start="2026-12-01T21:49:14.485628" elapsed="0.003928"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>403</arg>
-<status status="PASS" start="2026-11-30T14:13:14.002639" elapsed="0.000079"/>
+<status status="PASS" start="2026-12-01T21:49:14.489654" elapsed="0.000109"/>
 </kw>
 <kw name="Web Login As Persona" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.090445" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
-<msg time="2026-11-30T14:13:14.107202" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.594131" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
+<msg time="2026-12-01T21:49:14.614189" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
 <arg>store_owner_secondary</arg>
 <doc>Authenticate via the Jinja login form and land on the dashboard.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.002774" elapsed="0.104683"/>
+<status status="PASS" start="2026-12-01T21:49:14.489842" elapsed="0.124621"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.121502" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 403 Forbidden"</msg>
+<msg time="2026-12-01T21:49:14.631669" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 403 Forbidden"</msg>
 <arg>/stores/${foreign_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.107613" elapsed="0.014126"/>
+<status status="PASS" start="2026-12-01T21:49:14.614608" elapsed="0.017331"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>403</arg>
-<status status="PASS" start="2026-11-30T14:13:14.121851" elapsed="0.000109"/>
+<status status="PASS" start="2026-12-01T21:49:14.632060" elapsed="0.000132"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:catalog</tag>
 <tag>negative</tag>
 <tag>owasp:a01</tag>
-<status status="PASS" start="2026-11-30T14:13:13.882420" elapsed="0.239640"/>
+<status status="PASS" start="2026-12-01T21:49:14.350214" elapsed="0.282097"/>
 </test>
 <test id="s1-s1-t2" name="Customer Cannot Access Admin Directory" line="24">
 <kw name="Api Get" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.175255" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.179706" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/admin/users "HTTP/1.1 403 Forbidden"</msg>
+<msg time="2026-12-01T21:49:14.693250" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.698810" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/admin/users "HTTP/1.1 403 Forbidden"</msg>
 <arg>/api/v1/admin/users</arg>
 <arg>customer</arg>
-<status status="PASS" start="2026-11-30T14:13:14.122503" elapsed="0.057346"/>
+<status status="PASS" start="2026-12-01T21:49:14.632915" elapsed="0.066163"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>403</arg>
-<status status="PASS" start="2026-11-30T14:13:14.179982" elapsed="0.000124"/>
+<status status="PASS" start="2026-12-01T21:49:14.699229" elapsed="0.000151"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:admin</tag>
 <tag>negative</tag>
 <tag>owasp:a01</tag>
-<status status="PASS" start="2026-11-30T14:13:14.122262" elapsed="0.057944"/>
+<status status="PASS" start="2026-12-01T21:49:14.632574" elapsed="0.066931"/>
 </test>
 <test id="s1-s1-t3" name="Store Owner Cannot Place Checkout Order" line="29">
 <kw name="Get Current User Profile" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.232955" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.236207" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.237648" level="INFO">${owner} = {'id': 3, 'email': 'owner1@example.com', 'role': 'store_owner', 'full_name': 'Olivia Owner', 'store_id': 1}</msg>
+<msg time="2026-12-01T21:49:14.759717" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.764201" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.766084" level="INFO">${owner} = {'id': 3, 'email': 'owner1@example.com', 'role': 'store_owner', 'full_name': 'Olivia Owner', 'store_id': 1}</msg>
 <var>${owner}</var>
 <arg>store_owner_primary</arg>
-<status status="PASS" start="2026-11-30T14:13:14.180642" elapsed="0.057025"/>
+<status status="PASS" start="2026-12-01T21:49:14.700112" elapsed="0.066002"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.237926" level="INFO">${store_id} = 1</msg>
+<msg time="2026-12-01T21:49:14.766421" level="INFO">${store_id} = 1</msg>
 <var>${store_id}</var>
 <arg>${owner}[store_id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.237790" elapsed="0.000150"/>
+<status status="PASS" start="2026-12-01T21:49:14.766249" elapsed="0.000192"/>
 </kw>
 <kw name="List Products For Store" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.242112" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.242293" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
+<msg time="2026-12-01T21:49:14.771682" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.771966" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
 <var>${products}</var>
 <arg>store_owner_primary</arg>
 <arg>${store_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.237997" elapsed="0.004313"/>
+<status status="PASS" start="2026-12-01T21:49:14.766529" elapsed="0.005461"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.242387" elapsed="0.000083"/>
+<status status="PASS" start="2026-12-01T21:49:14.772084" elapsed="0.000111"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.242655" level="INFO">${product_id} = 1</msg>
+<msg time="2026-12-01T21:49:14.772422" level="INFO">${product_id} = 1</msg>
 <var>${product_id}</var>
 <arg>${products}[0][id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.242527" elapsed="0.000205"/>
+<status status="PASS" start="2026-12-01T21:49:14.772279" elapsed="0.000233"/>
 </kw>
 <kw name="Api Post" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.245753" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 403 Forbidden"</msg>
+<msg time="2026-12-01T21:49:14.776521" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 403 Forbidden"</msg>
 <arg>/api/v1/stores/${store_id}/orders/checkout</arg>
 <arg>store_owner_primary</arg>
 <arg>{"lines":[{"product_id":${product_id},"quantity":1}],"shipping_address":"owner-denied"}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.242790" elapsed="0.003079"/>
+<status status="PASS" start="2026-12-01T21:49:14.772596" elapsed="0.004109"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>403</arg>
-<status status="PASS" start="2026-11-30T14:13:14.245939" elapsed="0.000073"/>
+<status status="PASS" start="2026-12-01T21:49:14.776800" elapsed="0.000133"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:checkout</tag>
 <tag>negative</tag>
 <tag>owasp:a01</tag>
-<status status="PASS" start="2026-11-30T14:13:14.180395" elapsed="0.065688"/>
+<status status="PASS" start="2026-12-01T21:49:14.699759" elapsed="0.077273"/>
 </test>
 <test id="s1-s1-t4" name="Unauthenticated Api Access Is Rejected" line="40">
 <kw name="Api Get" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.247826" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 401 Unauthorized"</msg>
+<msg time="2026-12-01T21:49:14.779542" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 401 Unauthorized"</msg>
 <arg>/api/v1/auth/me</arg>
-<status status="PASS" start="2026-11-30T14:13:14.246457" elapsed="0.001513"/>
+<status status="PASS" start="2026-12-01T21:49:14.777591" elapsed="0.002124"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>401</arg>
-<status status="PASS" start="2026-11-30T14:13:14.248039" elapsed="0.000074"/>
+<status status="PASS" start="2026-12-01T21:49:14.779799" elapsed="0.000134"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:auth</tag>
 <tag>negative</tag>
 <tag>owasp:a01</tag>
-<status status="PASS" start="2026-11-30T14:13:14.246246" elapsed="0.001929"/>
+<status status="PASS" start="2026-12-01T21:49:14.777240" elapsed="0.002781"/>
 </test>
 <doc>Negative E2E coverage for broken access control (OWASP A01).</doc>
-<status status="PASS" start="2026-11-30T14:13:13.881095" elapsed="0.367367"/>
+<status status="PASS" start="2026-12-01T21:49:14.348470" elapsed="0.431972"/>
 </suite>
 <suite id="s1-s2" name="Admin Governance" source="/home/runner/work/cybersecurity-prep-project/cybersecurity-prep-project/tests/e2e/admin_governance.robot">
 <test id="s1-s2-t1" name="Admin Governs Across Stores" line="6">
 <kw name="Get Current User Profile" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.252731" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.252878" level="INFO">${profile} = {'id': 1, 'email': 'admin@example.com', 'role': 'admin', 'full_name': 'Ada Admin', 'store_id': None}</msg>
+<msg time="2026-12-01T21:49:14.786158" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.786363" level="INFO">${profile} = {'id': 1, 'email': 'admin@example.com', 'role': 'admin', 'full_name': 'Ada Admin', 'store_id': None}</msg>
 <var>${profile}</var>
 <arg>admin</arg>
-<status status="PASS" start="2026-11-30T14:13:14.250164" elapsed="0.002731"/>
+<status status="PASS" start="2026-12-01T21:49:14.782796" elapsed="0.003590"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${profile}[role]</arg>
 <arg>admin</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.252969" elapsed="0.000122"/>
+<status status="PASS" start="2026-12-01T21:49:14.786476" elapsed="0.000156"/>
 </kw>
 <kw name="List Stores For Persona" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.256125" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.256272" level="INFO">${stores} = [{'id': 1, 'public_id': 'ed52fba1-9771-4570-853c-9025adc6f5bb', 'name': 'Northwind Outfitters', 'owner_user_id': 3}, {'id': 2, 'public_id': '400b54eb-53d0-4ad1-b62a-109793ad4e39', 'name': 'Contoso Gad...</msg>
+<msg time="2026-12-01T21:49:14.790675" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.790913" level="INFO">${stores} = [{'id': 1, 'public_id': '95e34cda-17f4-4a81-b8b0-43f413c0d11d', 'name': 'Northwind Outfitters', 'owner_user_id': 3}, {'id': 2, 'public_id': '026d3144-a883-4c94-b673-3216302450a5', 'name': 'Contoso Gad...</msg>
 <var>${stores}</var>
 <arg>admin</arg>
-<status status="PASS" start="2026-11-30T14:13:14.253150" elapsed="0.003138"/>
+<status status="PASS" start="2026-12-01T21:49:14.786713" elapsed="0.004226"/>
 </kw>
 <kw name="Get Length" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.256434" level="INFO">Length is 3.</msg>
-<msg time="2026-11-30T14:13:14.256472" level="INFO">${store_count} = 3</msg>
+<msg time="2026-12-01T21:49:14.791128" level="INFO">Length is 3.</msg>
+<msg time="2026-12-01T21:49:14.791186" level="INFO">${store_count} = 3</msg>
 <var>${store_count}</var>
 <arg>${stores}</arg>
 <doc>Returns and logs the length of the given item as an integer.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.256359" elapsed="0.000124"/>
+<status status="PASS" start="2026-12-01T21:49:14.791029" elapsed="0.000175"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>${store_count} &gt;= 2</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.256538" elapsed="0.000184"/>
+<status status="PASS" start="2026-12-01T21:49:14.791283" elapsed="0.000207"/>
 </kw>
 <kw name="Api Get" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.260662" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/admin/users "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.260821" level="INFO">${users} = [{'id': 1, 'email': 'admin@example.com', 'role': 'admin', 'full_name': 'Ada Admin', 'store_id': None}, {'id': 2, 'email': 'delivery@example.com', 'role': 'delivery_manager', 'full_name': 'Dana Deliver...</msg>
+<msg time="2026-12-01T21:49:14.796809" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/admin/users "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.797066" level="INFO">${users} = [{'id': 1, 'email': 'admin@example.com', 'role': 'admin', 'full_name': 'Ada Admin', 'store_id': None}, {'id': 2, 'email': 'delivery@example.com', 'role': 'delivery_manager', 'full_name': 'Dana Deliver...</msg>
 <var>${users}</var>
 <arg>/api/v1/admin/users</arg>
 <arg>admin</arg>
-<status status="PASS" start="2026-11-30T14:13:14.256782" elapsed="0.004055"/>
+<status status="PASS" start="2026-12-01T21:49:14.791572" elapsed="0.005516"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.260911" elapsed="0.000075"/>
+<status status="PASS" start="2026-12-01T21:49:14.797171" elapsed="0.000093"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.261111" level="INFO">Length is 6.</msg>
+<msg time="2026-12-01T21:49:14.797437" level="INFO">Length is 6.</msg>
 <arg>${users}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.261042" elapsed="0.000090"/>
+<status status="PASS" start="2026-12-01T21:49:14.797339" elapsed="0.000132"/>
 </kw>
 <kw name="Create Store As Admin" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.264874" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores "HTTP/1.1 201 Created"</msg>
-<msg time="2026-11-30T14:13:14.265044" level="INFO">${created} = {'id': 4, 'public_id': 'f636661e-a550-496c-b4c5-7bc7c53c4979', 'name': 'E2E Store 0bd93698', 'owner_user_id': None}</msg>
+<msg time="2026-12-01T21:49:14.802183" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores "HTTP/1.1 201 Created"</msg>
+<msg time="2026-12-01T21:49:14.802392" level="INFO">${created} = {'id': 4, 'public_id': '8254b4c7-05f4-4367-921a-521f32787ac2', 'name': 'E2E Store 33dba072', 'owner_user_id': None}</msg>
 <var>${created}</var>
-<status status="PASS" start="2026-11-30T14:13:14.261181" elapsed="0.003879"/>
+<status status="PASS" start="2026-12-01T21:49:14.797545" elapsed="0.004868"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${created}[name]</arg>
 <arg>${created}[name]</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.265131" elapsed="0.000124"/>
+<status status="PASS" start="2026-12-01T21:49:14.802497" elapsed="0.000160"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.265375" level="INFO">Length is 36.</msg>
+<msg time="2026-12-01T21:49:14.802828" level="INFO">Length is 36.</msg>
 <arg>${created}[public_id]</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.265312" elapsed="0.000083"/>
+<status status="PASS" start="2026-12-01T21:49:14.802735" elapsed="0.000160"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.265527" level="INFO">${store_one} = {'id': 1, 'public_id': 'ed52fba1-9771-4570-853c-9025adc6f5bb', 'name': 'Northwind Outfitters', 'owner_user_id': 3}</msg>
+<msg time="2026-12-01T21:49:14.803107" level="INFO">${store_one} = {'id': 1, 'public_id': '95e34cda-17f4-4a81-b8b0-43f413c0d11d', 'name': 'Northwind Outfitters', 'owner_user_id': 3}</msg>
 <var>${store_one}</var>
 <arg>${stores}[0]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.265446" elapsed="0.000092"/>
+<status status="PASS" start="2026-12-01T21:49:14.802979" elapsed="0.000146"/>
 </kw>
 <kw name="Get Store Revenue" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.270204" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/ed52fba1-9771-4570-853c-9025adc6f5bb/revenue "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.270357" level="INFO">${revenue} = {'store_public_id': 'ed52fba1-9771-4570-853c-9025adc6f5bb', 'store_name': 'Northwind Outfitters', 'total_orders': 4, 'paid_orders': 4, 'gross_revenue_cents': 113990}</msg>
+<msg time="2026-12-01T21:49:14.809690" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/95e34cda-17f4-4a81-b8b0-43f413c0d11d/revenue "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.809931" level="INFO">${revenue} = {'store_public_id': '95e34cda-17f4-4a81-b8b0-43f413c0d11d', 'store_name': 'Northwind Outfitters', 'total_orders': 4, 'paid_orders': 4, 'gross_revenue_cents': 113990}</msg>
 <var>${revenue}</var>
 <arg>admin</arg>
 <arg>${store_one}[public_id]</arg>
-<status status="PASS" start="2026-11-30T14:13:14.265613" elapsed="0.004759"/>
+<status status="PASS" start="2026-12-01T21:49:14.803196" elapsed="0.006760"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.270444" elapsed="0.000076"/>
+<status status="PASS" start="2026-12-01T21:49:14.810042" elapsed="0.000095"/>
 </kw>
 <kw name="List Products For Store" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.274251" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.274422" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
+<msg time="2026-12-01T21:49:14.815123" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.815360" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
 <var>${products}</var>
 <arg>admin</arg>
 <arg>${store_one}[id]</arg>
-<status status="PASS" start="2026-11-30T14:13:14.270600" elapsed="0.003838"/>
+<status status="PASS" start="2026-12-01T21:49:14.810211" elapsed="0.005171"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.274508" elapsed="0.000097"/>
+<status status="PASS" start="2026-12-01T21:49:14.815466" elapsed="0.000093"/>
 </kw>
 <kw name="Web Login As Persona" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.337778" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
-<msg time="2026-11-30T14:13:14.349247" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.885335" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
+<msg time="2026-12-01T21:49:14.899692" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
 <arg>admin</arg>
 <doc>Authenticate via the Jinja login form and land on the dashboard.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.274666" elapsed="0.074805"/>
+<status status="PASS" start="2026-12-01T21:49:14.815636" elapsed="0.084357"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>Stores</arg>
-<status status="PASS" start="2026-11-30T14:13:14.349628" elapsed="0.000118"/>
+<status status="PASS" start="2026-12-01T21:49:14.900143" elapsed="0.000133"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.368751" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.925108" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 200 OK"</msg>
 <arg>/stores/${store_one}[id]</arg>
-<status status="PASS" start="2026-11-30T14:13:14.349805" elapsed="0.019208"/>
+<status status="PASS" start="2026-12-01T21:49:14.900360" elapsed="0.025001"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.369135" elapsed="0.000121"/>
+<status status="PASS" start="2026-12-01T21:49:14.925467" elapsed="0.000119"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.399068" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.962999" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
 <arg>/stores/${store_one}[id]/orders</arg>
-<status status="PASS" start="2026-11-30T14:13:14.369312" elapsed="0.029979"/>
+<status status="PASS" start="2026-12-01T21:49:14.925666" elapsed="0.037558"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.399412" elapsed="0.000116"/>
+<status status="PASS" start="2026-12-01T21:49:14.963332" elapsed="0.000119"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:admin</tag>
 <tag>persona:admin</tag>
-<status status="PASS" start="2026-11-30T14:13:14.249965" elapsed="0.149674"/>
+<status status="PASS" start="2026-12-01T21:49:14.782443" elapsed="0.181118"/>
 </test>
 <doc>Admin cross-store governance journeys.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.248810" elapsed="0.151064"/>
+<status status="PASS" start="2026-12-01T21:49:14.780917" elapsed="0.182980"/>
 </suite>
 <suite id="s1-s3" name="Customer Purchase" source="/home/runner/work/cybersecurity-prep-project/cybersecurity-prep-project/tests/e2e/customer_purchase.robot">
 <test id="s1-s3-t1" name="Customer Completes Purchase Lifecycle" line="6">
 <kw name="Get Current User Profile" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.404737" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.404913" level="INFO">${profile} = {'id': 5, 'email': 'customer1@example.com', 'role': 'customer', 'full_name': 'Carla Customer', 'store_id': 1}</msg>
+<msg time="2026-12-01T21:49:14.970111" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.970338" level="INFO">${profile} = {'id': 5, 'email': 'customer1@example.com', 'role': 'customer', 'full_name': 'Carla Customer', 'store_id': 1}</msg>
 <var>${profile}</var>
 <arg>customer</arg>
-<status status="PASS" start="2026-11-30T14:13:14.401728" elapsed="0.003201"/>
+<status status="PASS" start="2026-12-01T21:49:14.966254" elapsed="0.004106"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${profile}[role]</arg>
 <arg>customer</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.405004" elapsed="0.000112"/>
+<status status="PASS" start="2026-12-01T21:49:14.970455" elapsed="0.000154"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.405256" level="INFO">${store_id} = 1</msg>
+<msg time="2026-12-01T21:49:14.970818" level="INFO">${store_id} = 1</msg>
 <var>${store_id}</var>
 <arg>${profile}[store_id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.405177" elapsed="0.000091"/>
+<status status="PASS" start="2026-12-01T21:49:14.970694" elapsed="0.000143"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>${store_id} &gt; 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.405318" elapsed="0.000100"/>
+<status status="PASS" start="2026-12-01T21:49:14.970949" elapsed="0.000155"/>
 </kw>
 <kw name="List Products For Store" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.409201" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.409404" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
+<msg time="2026-12-01T21:49:14.976064" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.976323" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
 <var>${products}</var>
 <arg>customer</arg>
 <arg>${store_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.405471" elapsed="0.003950"/>
+<status status="PASS" start="2026-12-01T21:49:14.971187" elapsed="0.005158"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.409491" elapsed="0.000071"/>
+<status status="PASS" start="2026-12-01T21:49:14.976431" elapsed="0.000097"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.409717" level="INFO">Length is 12.</msg>
+<msg time="2026-12-01T21:49:14.976700" level="INFO">Length is 12.</msg>
 <arg>${products}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.409643" elapsed="0.000096"/>
+<status status="PASS" start="2026-12-01T21:49:14.976603" elapsed="0.000131"/>
 </kw>
 <kw name="Find In Stock Product" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.413285" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.413482" level="INFO">${product} = {'id': 2, 'store_id': 1, 'name': 'NW Softshell Jacket', 'description': 'Wind-resistant layer for cool weather.', 'price_cents': 12999, 'is_active': True, 'stock_quantity': 25}</msg>
+<msg time="2026-12-01T21:49:14.981395" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.981640" level="INFO">${product} = {'id': 2, 'store_id': 1, 'name': 'NW Softshell Jacket', 'description': 'Wind-resistant layer for cool weather.', 'price_cents': 12999, 'is_active': True, 'stock_quantity': 25}</msg>
 <var>${product}</var>
 <arg>customer</arg>
 <arg>${store_id}</arg>
 <doc>Return an in-stock catalog item, creating one when the shelf is empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.409789" elapsed="0.003710"/>
+<status status="PASS" start="2026-12-01T21:49:14.976810" elapsed="0.004853"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.413702" level="INFO">${product_id} = 2</msg>
+<msg time="2026-12-01T21:49:14.981927" level="INFO">${product_id} = 2</msg>
 <var>${product_id}</var>
 <arg>${product}[id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.413594" elapsed="0.000122"/>
+<status status="PASS" start="2026-12-01T21:49:14.981756" elapsed="0.000193"/>
 </kw>
 <kw name="Get Shipping Quote" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.416453" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/shipping/quote "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:14.985661" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/shipping/quote "HTTP/1.1 200 OK"</msg>
 <arg>customer</arg>
-<status status="PASS" start="2026-11-30T14:13:14.413772" elapsed="0.002849"/>
+<status status="PASS" start="2026-12-01T21:49:14.982027" elapsed="0.003859"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.416696" elapsed="0.000075"/>
+<status status="PASS" start="2026-12-01T21:49:14.985980" elapsed="0.000098"/>
 </kw>
 <kw name="Checkout Product For Customer" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.425530" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 201 Created"</msg>
-<msg time="2026-11-30T14:13:14.425751" level="INFO">${checkout} = {'order': {'id': 9, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': 'E2E Purchase Way ...</msg>
+<msg time="2026-12-01T21:49:14.996708" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 201 Created"</msg>
+<msg time="2026-12-01T21:49:14.996969" level="INFO">${checkout} = {'order': {'id': 9, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': 'E2E Purchase Way ...</msg>
 <var>${checkout}</var>
 <arg>${store_id}</arg>
 <arg>${product_id}</arg>
 <arg>1</arg>
-<status status="PASS" start="2026-11-30T14:13:14.416827" elapsed="0.008942"/>
+<status status="PASS" start="2026-12-01T21:49:14.986157" elapsed="0.010837"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${checkout}[order][store_id]</arg>
 <arg>${store_id}</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.425849" elapsed="0.000135"/>
+<status status="PASS" start="2026-12-01T21:49:14.997090" elapsed="0.000185"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.426136" level="INFO">${order_id} = 9</msg>
+<msg time="2026-12-01T21:49:14.997519" level="INFO">${order_id} = 9</msg>
 <var>${order_id}</var>
 <arg>${checkout}[order][id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.426046" elapsed="0.000102"/>
+<status status="PASS" start="2026-12-01T21:49:14.997378" elapsed="0.000160"/>
 </kw>
 <kw name="Catenate" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.426302" level="INFO">${order_marker} = #9</msg>
+<msg time="2026-12-01T21:49:14.997766" level="INFO">${order_marker} = #9</msg>
 <var>${order_marker}</var>
 <arg>SEPARATOR=</arg>
 <arg>\#</arg>
 <arg>${order_id}</arg>
 <doc>Catenates the given items together and returns the resulted string.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.426200" elapsed="0.000113"/>
+<status status="PASS" start="2026-12-01T21:49:14.997616" elapsed="0.000168"/>
 </kw>
 <kw name="Api Get" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.431699" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/orders "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.431905" level="INFO">${orders} = [{'id': 1, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': '12 Pine Street, Seattle, W...</msg>
+<msg time="2026-12-01T21:49:15.004821" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/orders "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.005111" level="INFO">${orders} = [{'id': 1, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': '12 Pine Street, Seattle, W...</msg>
 <var>${orders}</var>
 <arg>/api/v1/stores/${store_id}/orders</arg>
 <arg>customer</arg>
-<status status="PASS" start="2026-11-30T14:13:14.426366" elapsed="0.005556"/>
+<status status="PASS" start="2026-12-01T21:49:14.997896" elapsed="0.007240"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.431997" elapsed="0.000080"/>
+<status status="PASS" start="2026-12-01T21:49:15.005223" elapsed="0.000097"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.432248" level="INFO">Length is 5.</msg>
+<msg time="2026-12-01T21:49:15.005541" level="INFO">Length is 5.</msg>
 <arg>${orders}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.432175" elapsed="0.000095"/>
+<status status="PASS" start="2026-12-01T21:49:15.005442" elapsed="0.000134"/>
 </kw>
 <kw name="Web Login As Persona" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.490888" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
-<msg time="2026-11-30T14:13:14.501951" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.074367" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
+<msg time="2026-12-01T21:49:15.088831" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
 <arg>customer</arg>
 <doc>Authenticate via the Jinja login form and land on the dashboard.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.432321" elapsed="0.069884"/>
+<status status="PASS" start="2026-12-01T21:49:15.005652" elapsed="0.083530"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.502338" elapsed="0.000125"/>
+<status status="PASS" start="2026-12-01T21:49:15.089331" elapsed="0.000151"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>Stores</arg>
-<status status="PASS" start="2026-11-30T14:13:14.502520" elapsed="0.000081"/>
+<status status="PASS" start="2026-12-01T21:49:15.089571" elapsed="0.000086"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.520601" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.114699" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 200 OK"</msg>
 <arg>/stores/${store_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.502664" elapsed="0.018150"/>
+<status status="PASS" start="2026-12-01T21:49:15.089731" elapsed="0.025339"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.520906" elapsed="0.000093"/>
+<status status="PASS" start="2026-12-01T21:49:15.115191" elapsed="0.000131"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>Product catalog</arg>
-<status status="PASS" start="2026-11-30T14:13:14.521053" elapsed="0.000052"/>
+<status status="PASS" start="2026-12-01T21:49:15.115405" elapsed="0.000089"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.539727" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.140566" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
 <arg>/stores/${store_id}/orders</arg>
-<status status="PASS" start="2026-11-30T14:13:14.521150" elapsed="0.018790"/>
+<status status="PASS" start="2026-12-01T21:49:15.115567" elapsed="0.025242"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.540034" elapsed="0.000093"/>
+<status status="PASS" start="2026-12-01T21:49:15.140933" elapsed="0.000115"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>${order_marker}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.540182" elapsed="0.000085"/>
+<status status="PASS" start="2026-12-01T21:49:15.141126" elapsed="0.000125"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:checkout</tag>
 <tag>persona:customer</tag>
-<status status="PASS" start="2026-11-30T14:13:14.401457" elapsed="0.138877"/>
+<status status="PASS" start="2026-12-01T21:49:14.965950" elapsed="0.175398"/>
 </test>
 <doc>Customer purchase lifecycle across API checkout and web catalog.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.400202" elapsed="0.140345"/>
+<status status="PASS" start="2026-12-01T21:49:14.964345" elapsed="0.177289"/>
 </suite>
 <suite id="s1-s4" name="Delivery Privacy" source="/home/runner/work/cybersecurity-prep-project/cybersecurity-prep-project/tests/e2e/delivery_privacy.robot">
 <test id="s1-s4-t1" name="Delivery Manager Sees Anonymized Orders Only" line="6">
 <kw name="Get Current User Profile" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.544888" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.545063" level="INFO">${customer} = {'id': 5, 'email': 'customer1@example.com', 'role': 'customer', 'full_name': 'Carla Customer', 'store_id': 1}</msg>
+<msg time="2026-12-01T21:49:15.147131" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.147350" level="INFO">${customer} = {'id': 5, 'email': 'customer1@example.com', 'role': 'customer', 'full_name': 'Carla Customer', 'store_id': 1}</msg>
 <var>${customer}</var>
 <arg>customer</arg>
-<status status="PASS" start="2026-11-30T14:13:14.542402" elapsed="0.002677"/>
+<status status="PASS" start="2026-12-01T21:49:15.143920" elapsed="0.003453"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.545256" level="INFO">${store_id} = 1</msg>
+<msg time="2026-12-01T21:49:15.147597" level="INFO">${store_id} = 1</msg>
 <var>${store_id}</var>
 <arg>${customer}[store_id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.545155" elapsed="0.000113"/>
+<status status="PASS" start="2026-12-01T21:49:15.147465" elapsed="0.000151"/>
 </kw>
 <kw name="Find In Stock Product" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.548836" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.549001" level="INFO">${product} = {'id': 2, 'store_id': 1, 'name': 'NW Softshell Jacket', 'description': 'Wind-resistant layer for cool weather.', 'price_cents': 12999, 'is_active': True, 'stock_quantity': 24}</msg>
+<msg time="2026-12-01T21:49:15.152350" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.152586" level="INFO">${product} = {'id': 2, 'store_id': 1, 'name': 'NW Softshell Jacket', 'description': 'Wind-resistant layer for cool weather.', 'price_cents': 12999, 'is_active': True, 'stock_quantity': 24}</msg>
 <var>${product}</var>
 <arg>customer</arg>
 <arg>${store_id}</arg>
 <doc>Return an in-stock catalog item, creating one when the shelf is empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.545323" elapsed="0.003693"/>
+<status status="PASS" start="2026-12-01T21:49:15.147695" elapsed="0.004913"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.549185" level="INFO">${product_id} = 2</msg>
+<msg time="2026-12-01T21:49:15.152833" level="INFO">${product_id} = 2</msg>
 <var>${product_id}</var>
 <arg>${product}[id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.549089" elapsed="0.000108"/>
+<status status="PASS" start="2026-12-01T21:49:15.152701" elapsed="0.000151"/>
 </kw>
 <kw name="Checkout Product For Customer" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.557095" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 201 Created"</msg>
-<msg time="2026-11-30T14:13:14.557258" level="INFO">${checkout} = {'order': {'id': 10, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': 'E2E Purchase Way...</msg>
+<msg time="2026-12-01T21:49:15.164233" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 201 Created"</msg>
+<msg time="2026-12-01T21:49:15.164495" level="INFO">${checkout} = {'order': {'id': 10, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': 'E2E Purchase Way...</msg>
 <var>${checkout}</var>
 <arg>${store_id}</arg>
 <arg>${product_id}</arg>
 <arg>1</arg>
-<status status="PASS" start="2026-11-30T14:13:14.549250" elapsed="0.008024"/>
+<status status="PASS" start="2026-12-01T21:49:15.152968" elapsed="0.011552"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.557466" level="INFO">${order_id} = 10</msg>
+<msg time="2026-12-01T21:49:15.164805" level="INFO">${order_id} = 10</msg>
 <var>${order_id}</var>
 <arg>${checkout}[order][id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.557359" elapsed="0.000120"/>
+<status status="PASS" start="2026-12-01T21:49:15.164644" elapsed="0.000180"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.557651" level="INFO">${customer_email} = customer1@example.com</msg>
+<msg time="2026-12-01T21:49:15.165073" level="INFO">${customer_email} = customer1@example.com</msg>
 <var>${customer_email}</var>
 <arg>${customer}[email]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.557536" elapsed="0.000131"/>
+<status status="PASS" start="2026-12-01T21:49:15.164942" elapsed="0.000155"/>
 </kw>
 <kw name="Catenate" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.557820" level="INFO">${order_marker} = #10</msg>
+<msg time="2026-12-01T21:49:15.165326" level="INFO">${order_marker} = #10</msg>
 <var>${order_marker}</var>
 <arg>SEPARATOR=</arg>
 <arg>\#</arg>
 <arg>${order_id}</arg>
 <doc>Catenates the given items together and returns the resulted string.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.557724" elapsed="0.000106"/>
+<status status="PASS" start="2026-12-01T21:49:15.165177" elapsed="0.000168"/>
 </kw>
 <kw name="Api Get" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.612063" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.618319" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/orders "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.618624" level="INFO">${orders} = [{'id': 1, 'store_id': 1, 'status': 'pending', 'lines': [{'id': 1, 'product_id': 1, 'quantity': 1, 'unit_price_cents': 8999}, {'id': 2, 'product_id': 2, 'quantity': 2, 'unit_price_cents': 12999}], 'no...</msg>
+<msg time="2026-12-01T21:49:15.225230" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/auth/login "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.232835" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/orders "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.233182" level="INFO">${orders} = [{'id': 1, 'store_id': 1, 'status': 'pending', 'lines': [{'id': 1, 'product_id': 1, 'quantity': 1, 'unit_price_cents': 8999}, {'id': 2, 'product_id': 2, 'quantity': 2, 'unit_price_cents': 12999}], 'no...</msg>
 <var>${orders}</var>
 <arg>/api/v1/stores/${store_id}/orders</arg>
 <arg>delivery_manager</arg>
-<status status="PASS" start="2026-11-30T14:13:14.557888" elapsed="0.060758"/>
+<status status="PASS" start="2026-12-01T21:49:15.165433" elapsed="0.067774"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.618779" elapsed="0.000121"/>
+<status status="PASS" start="2026-12-01T21:49:15.233349" elapsed="0.000144"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.619047" level="INFO">Length is 6.</msg>
+<msg time="2026-12-01T21:49:15.233704" level="INFO">Length is 6.</msg>
 <arg>${orders}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.618961" elapsed="0.000108"/>
+<status status="PASS" start="2026-12-01T21:49:15.233585" elapsed="0.000154"/>
 </kw>
 <kw name="Last Api Body Should Not Contain" owner="EcommerceLibrary">
 <arg>customer_email</arg>
-<status status="PASS" start="2026-11-30T14:13:14.619117" elapsed="0.000089"/>
+<status status="PASS" start="2026-12-01T21:49:15.233816" elapsed="0.000167"/>
 </kw>
 <kw name="Last Api Body Should Not Contain" owner="EcommerceLibrary">
 <arg>shipping_address</arg>
-<status status="PASS" start="2026-11-30T14:13:14.619252" elapsed="0.000046"/>
+<status status="PASS" start="2026-12-01T21:49:15.234062" elapsed="0.000079"/>
 </kw>
 <kw name="Last Api Body Should Not Contain" owner="EcommerceLibrary">
 <arg>${customer_email}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.619339" elapsed="0.000356"/>
+<status status="PASS" start="2026-12-01T21:49:15.234208" elapsed="0.000360"/>
 </kw>
 <kw name="Get Shipping Quote" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.622711" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/shipping/quote "HTTP/1.1 403 Forbidden"</msg>
+<msg time="2026-12-01T21:49:15.238723" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/shipping/quote "HTTP/1.1 403 Forbidden"</msg>
 <arg>delivery_manager</arg>
-<status status="PASS" start="2026-11-30T14:13:14.619813" elapsed="0.003036"/>
+<status status="PASS" start="2026-12-01T21:49:15.234700" elapsed="0.004243"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>403</arg>
-<status status="PASS" start="2026-11-30T14:13:14.622917" elapsed="0.000072"/>
+<status status="PASS" start="2026-12-01T21:49:15.239030" elapsed="0.000098"/>
 </kw>
 <kw name="Api Post" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.625754" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 403 Forbidden"</msg>
+<msg time="2026-12-01T21:49:15.242950" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 403 Forbidden"</msg>
 <arg>/api/v1/stores/${store_id}/orders/checkout</arg>
 <arg>delivery_manager</arg>
 <arg>{"lines":[{"product_id":${product_id},"quantity":1}],"shipping_address":"denied"}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.623040" elapsed="0.002850"/>
+<status status="PASS" start="2026-12-01T21:49:15.239201" elapsed="0.003931"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>403</arg>
-<status status="PASS" start="2026-11-30T14:13:14.625963" elapsed="0.000073"/>
+<status status="PASS" start="2026-12-01T21:49:15.243222" elapsed="0.000099"/>
 </kw>
 <kw name="Web Login As Persona" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.690075" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
-<msg time="2026-11-30T14:13:14.701955" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.319375" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
+<msg time="2026-12-01T21:49:15.333643" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
 <arg>delivery_manager</arg>
 <doc>Authenticate via the Jinja login form and land on the dashboard.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.626089" elapsed="0.076125"/>
+<status status="PASS" start="2026-12-01T21:49:15.243399" elapsed="0.090567"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.722602" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.359655" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
 <arg>/stores/${store_id}/orders</arg>
-<status status="PASS" start="2026-11-30T14:13:14.702348" elapsed="0.020487"/>
+<status status="PASS" start="2026-12-01T21:49:15.334118" elapsed="0.025828"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.722952" elapsed="0.000113"/>
+<status status="PASS" start="2026-12-01T21:49:15.360075" elapsed="0.000138"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>(anonymized)</arg>
-<status status="PASS" start="2026-11-30T14:13:14.723121" elapsed="0.000055"/>
+<status status="PASS" start="2026-12-01T21:49:15.360296" elapsed="0.000085"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>${order_marker}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.723221" elapsed="0.000102"/>
+<status status="PASS" start="2026-12-01T21:49:15.360452" elapsed="0.000120"/>
 </kw>
 <kw name="Last Web Body Should Not Contain" owner="EcommerceLibrary">
 <arg>${customer_email}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.723370" elapsed="0.000065"/>
+<status status="PASS" start="2026-12-01T21:49:15.360643" elapsed="0.000105"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:orders</tag>
 <tag>persona:delivery_manager</tag>
-<status status="PASS" start="2026-11-30T14:13:14.542175" elapsed="0.181326"/>
+<status status="PASS" start="2026-12-01T21:49:15.143581" elapsed="0.217260"/>
 </test>
 <doc>Delivery-manager privacy-safe order visibility journeys.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.540947" elapsed="0.182793"/>
+<status status="PASS" start="2026-12-01T21:49:15.142058" elapsed="0.219110"/>
 </suite>
 <suite id="s1-s5" name="Security Misconfiguration" source="/home/runner/work/cybersecurity-prep-project/cybersecurity-prep-project/tests/e2e/security_misconfiguration.robot">
 <test id="s1-s5-t1" name="Web Responses Emit CSP And HSTS" line="6">
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.728324" level="INFO">HTTP Request: GET http://localhost:8080/login "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.366724" level="INFO">HTTP Request: GET http://localhost:8080/login "HTTP/1.1 200 OK"</msg>
 <arg>/login</arg>
-<status status="PASS" start="2026-11-30T14:13:14.725632" elapsed="0.002868"/>
+<status status="PASS" start="2026-12-01T21:49:15.363440" elapsed="0.003505"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.728600" elapsed="0.000081"/>
+<status status="PASS" start="2026-12-01T21:49:15.367034" elapsed="0.000102"/>
 </kw>
 <kw name="Last Web Header Should Match" owner="EcommerceLibrary">
 <arg>content-security-policy</arg>
 <arg>default-src 'self'</arg>
-<status status="PASS" start="2026-11-30T14:13:14.728737" elapsed="0.000127"/>
+<status status="PASS" start="2026-12-01T21:49:15.367211" elapsed="0.000162"/>
 </kw>
 <kw name="Last Web Header Should Match" owner="EcommerceLibrary">
 <arg>content-security-policy</arg>
 <arg>object-src 'none'</arg>
-<status status="PASS" start="2026-11-30T14:13:14.728913" elapsed="0.000086"/>
+<status status="PASS" start="2026-12-01T21:49:15.367448" elapsed="0.000135"/>
 </kw>
 <kw name="Last Web Header Should Match" owner="EcommerceLibrary">
 <arg>strict-transport-security</arg>
 <arg>max-age=</arg>
-<status status="PASS" start="2026-11-30T14:13:14.729044" elapsed="0.000088"/>
+<status status="PASS" start="2026-12-01T21:49:15.367662" elapsed="0.000137"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:misconfig</tag>
 <tag>negative</tag>
 <tag>owasp:a02</tag>
-<status status="PASS" start="2026-11-30T14:13:14.725354" elapsed="0.003840"/>
+<status status="PASS" start="2026-12-01T21:49:15.363160" elapsed="0.004746"/>
 </test>
 <test id="s1-s5-t2" name="Web Session Cookie Is Marked Secure" line="14">
 <kw name="Capture Web Login Set Cookie" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.792253" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
-<msg time="2026-11-30T14:13:14.792796" level="INFO">${cookie} = session=eyJhY2Nlc3NfdG9rZW4iOiAiZXlKaGJHY2lPaUpJVXpJMU5pSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnpkV0lpT2lJMUlpd2laVzFoYVd3aU9pSmpkWE4wYjIxbGNqRkFaWGhoYlhCc1pTNWpiMjBpTENKeWIyeGxJam9pWTNWemRHOXRaWElpTENKcFlYUWlP...</msg>
+<msg time="2026-12-01T21:49:15.443155" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
+<msg time="2026-12-01T21:49:15.443743" level="INFO">${cookie} = session=eyJhY2Nlc3NfdG9rZW4iOiAiZXlKaGJHY2lPaUpJVXpJMU5pSXNJblI1Y0NJNklrcFhWQ0o5LmV5SnpkV0lpT2lJMUlpd2laVzFoYVd3aU9pSmpkWE4wYjIxbGNqRkFaWGhoYlhCc1pTNWpiMjBpTENKeWIyeGxJam9pWTNWemRHOXRaWElpTENKcFlYUWlP...</msg>
 <var>${cookie}</var>
 <arg>customer</arg>
 <doc>Login without following redirects so Set-Cookie can be inspected.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.729517" elapsed="0.063308"/>
+<status status="PASS" start="2026-12-01T21:49:15.368368" elapsed="0.075416"/>
 </kw>
 <kw name="Should Contain" owner="BuiltIn">
 <arg>${cookie.lower()}</arg>
 <arg>secure</arg>
 <doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.792989" elapsed="0.000414"/>
+<status status="PASS" start="2026-12-01T21:49:15.443992" elapsed="0.000481"/>
 </kw>
 <kw name="Should Contain" owner="BuiltIn">
 <arg>${cookie.lower()}</arg>
 <arg>httponly</arg>
 <doc>Fails if ``container`` does not contain ``item`` one or more times.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.793471" elapsed="0.000279"/>
+<status status="PASS" start="2026-12-01T21:49:15.444564" elapsed="0.000362"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:misconfig</tag>
 <tag>negative</tag>
 <tag>owasp:a02</tag>
-<status status="PASS" start="2026-11-30T14:13:14.729320" elapsed="0.064503"/>
+<status status="PASS" start="2026-12-01T21:49:15.368098" elapsed="0.076931"/>
 </test>
 <test id="s1-s5-t3" name="Api Health Remains Public While Auth Stays Protected" line="20">
 <kw name="Api Get" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.795328" level="INFO">HTTP Request: GET http://localhost:8000/health "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.795487" level="INFO">${health} = {'status': 'ok', 'version': '0.1.0'}</msg>
+<msg time="2026-12-01T21:49:15.447034" level="INFO">HTTP Request: GET http://localhost:8000/health "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.447242" level="INFO">${health} = {'status': 'ok', 'version': '0.1.0'}</msg>
 <var>${health}</var>
 <arg>/health</arg>
-<status status="PASS" start="2026-11-30T14:13:14.794203" elapsed="0.001298"/>
+<status status="PASS" start="2026-12-01T21:49:15.445544" elapsed="0.001719"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.795565" elapsed="0.000099"/>
+<status status="PASS" start="2026-12-01T21:49:15.447344" elapsed="0.000100"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${health}[status]</arg>
 <arg>ok</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.795728" elapsed="0.000098"/>
+<status status="PASS" start="2026-12-01T21:49:15.447528" elapsed="0.000139"/>
 </kw>
 <kw name="Api Get" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.797193" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/admin/users "HTTP/1.1 401 Unauthorized"</msg>
+<msg time="2026-12-01T21:49:15.449651" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/admin/users "HTTP/1.1 401 Unauthorized"</msg>
 <arg>/api/v1/admin/users</arg>
-<status status="PASS" start="2026-11-30T14:13:14.795874" elapsed="0.001449"/>
+<status status="PASS" start="2026-12-01T21:49:15.447739" elapsed="0.002107"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>401</arg>
-<status status="PASS" start="2026-11-30T14:13:14.797388" elapsed="0.000069"/>
+<status status="PASS" start="2026-12-01T21:49:15.449962" elapsed="0.000095"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:misconfig</tag>
 <tag>owasp:a02</tag>
-<status status="PASS" start="2026-11-30T14:13:14.793969" elapsed="0.003548"/>
+<status status="PASS" start="2026-12-01T21:49:15.445250" elapsed="0.004889"/>
 </test>
 <doc>E2E checks for security misconfiguration hardening (OWASP A02).</doc>
-<status status="PASS" start="2026-11-30T14:13:14.724095" elapsed="0.073623"/>
+<status status="PASS" start="2026-12-01T21:49:15.361577" elapsed="0.088820"/>
 </suite>
 <suite id="s1-s6" name="Store Owner Catalog" source="/home/runner/work/cybersecurity-prep-project/cybersecurity-prep-project/tests/e2e/store_owner_catalog.robot">
 <test id="s1-s6-t1" name="Store Owner Manages Own Catalog And Orders" line="6">
 <kw name="Get Current User Profile" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.802321" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.802487" level="INFO">${profile} = {'id': 3, 'email': 'owner1@example.com', 'role': 'store_owner', 'full_name': 'Olivia Owner', 'store_id': 1}</msg>
+<msg time="2026-12-01T21:49:15.456285" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.456493" level="INFO">${profile} = {'id': 3, 'email': 'owner1@example.com', 'role': 'store_owner', 'full_name': 'Olivia Owner', 'store_id': 1}</msg>
 <var>${profile}</var>
 <arg>store_owner_primary</arg>
-<status status="PASS" start="2026-11-30T14:13:14.799355" elapsed="0.003148"/>
+<status status="PASS" start="2026-12-01T21:49:15.452566" elapsed="0.003949"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${profile}[role]</arg>
 <arg>store_owner</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.802629" elapsed="0.000111"/>
+<status status="PASS" start="2026-12-01T21:49:15.456646" elapsed="0.000141"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.802882" level="INFO">${store_id} = 1</msg>
+<msg time="2026-12-01T21:49:15.457036" level="INFO">${store_id} = 1</msg>
 <var>${store_id}</var>
 <arg>${profile}[store_id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.802801" elapsed="0.000092"/>
+<status status="PASS" start="2026-12-01T21:49:15.456906" elapsed="0.000149"/>
 </kw>
 <kw name="Should Be True" owner="BuiltIn">
 <arg>${store_id} &gt; 0</arg>
 <doc>Fails if the given condition is not true.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.802941" elapsed="0.000095"/>
+<status status="PASS" start="2026-12-01T21:49:15.457131" elapsed="0.000146"/>
 </kw>
 <kw name="Create Product For Owner" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.808951" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 201 Created"</msg>
-<msg time="2026-11-30T14:13:14.809127" level="INFO">${product} = {'id': 25, 'store_id': 1, 'name': 'E2E Widget ce53dd7f', 'description': 'e2e catalog item', 'price_cents': 1500, 'is_active': True, 'stock_quantity': 25}</msg>
+<msg time="2026-12-01T21:49:15.464906" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 201 Created"</msg>
+<msg time="2026-12-01T21:49:15.465120" level="INFO">${product} = {'id': 25, 'store_id': 1, 'name': 'E2E Widget 6fac2d80', 'description': 'e2e catalog item', 'price_cents': 1500, 'is_active': True, 'stock_quantity': 25}</msg>
 <var>${product}</var>
 <arg>store_owner_primary</arg>
 <arg>${store_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.803087" elapsed="0.006056"/>
+<status status="PASS" start="2026-12-01T21:49:15.457355" elapsed="0.007787"/>
 </kw>
 <kw name="Should Be Equal As Integers" owner="BuiltIn">
 <arg>${product}[store_id]</arg>
 <arg>${store_id}</arg>
 <doc>Fails if objects are unequal after converting them to integers.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.809217" elapsed="0.000123"/>
+<status status="PASS" start="2026-12-01T21:49:15.465230" elapsed="0.000184"/>
 </kw>
 <kw name="Should Be Equal" owner="BuiltIn">
 <arg>${product}[name]</arg>
 <arg>${product}[name]</arg>
 <doc>Fails if the given objects are unequal.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.809398" elapsed="0.000102"/>
+<status status="PASS" start="2026-12-01T21:49:15.465499" elapsed="0.000143"/>
 </kw>
 <kw name="List Products For Store" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.813359" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.813563" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
+<msg time="2026-12-01T21:49:15.470719" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.470998" level="INFO">${products} = [{'id': 1, 'store_id': 1, 'name': 'NW Trail Backpack', 'description': 'Durable daypack for daily carry.', 'price_cents': 8999, 'is_active': True, 'stock_quantity': 0}, {'id': 2, 'store_id': 1, 'name':...</msg>
 <var>${products}</var>
 <arg>store_owner_primary</arg>
 <arg>${store_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.809553" elapsed="0.004047"/>
+<status status="PASS" start="2026-12-01T21:49:15.465717" elapsed="0.005305"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.813671" elapsed="0.000075"/>
+<status status="PASS" start="2026-12-01T21:49:15.471107" elapsed="0.000096"/>
 </kw>
 <kw name="Should Not Be Empty" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.813869" level="INFO">Length is 13.</msg>
+<msg time="2026-12-01T21:49:15.471375" level="INFO">Length is 13.</msg>
 <arg>${products}</arg>
 <doc>Verifies that the given item is not empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.813800" elapsed="0.000089"/>
+<status status="PASS" start="2026-12-01T21:49:15.471279" elapsed="0.000129"/>
 </kw>
 <kw name="Get Current User Profile" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.816418" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.816596" level="INFO">${customer_profile} = {'id': 5, 'email': 'customer1@example.com', 'role': 'customer', 'full_name': 'Carla Customer', 'store_id': 1}</msg>
+<msg time="2026-12-01T21:49:15.474815" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/auth/me "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.475055" level="INFO">${customer_profile} = {'id': 5, 'email': 'customer1@example.com', 'role': 'customer', 'full_name': 'Carla Customer', 'store_id': 1}</msg>
 <var>${customer_profile}</var>
 <arg>customer</arg>
-<status status="PASS" start="2026-11-30T14:13:14.813941" elapsed="0.002672"/>
+<status status="PASS" start="2026-12-01T21:49:15.471485" elapsed="0.003592"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.816780" level="INFO">${customer_store} = 1</msg>
+<msg time="2026-12-01T21:49:15.475297" level="INFO">${customer_store} = 1</msg>
 <var>${customer_store}</var>
 <arg>${customer_profile}[store_id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.816682" elapsed="0.000110"/>
+<status status="PASS" start="2026-12-01T21:49:15.475163" elapsed="0.000153"/>
 </kw>
 <kw name="Find In Stock Product" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.820368" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
-<msg time="2026-11-30T14:13:14.820549" level="INFO">${product} = {'id': 2, 'store_id': 1, 'name': 'NW Softshell Jacket', 'description': 'Wind-resistant layer for cool weather.', 'price_cents': 12999, 'is_active': True, 'stock_quantity': 23}</msg>
+<msg time="2026-12-01T21:49:15.480061" level="INFO">HTTP Request: GET http://localhost:8000/api/v1/stores/1/products "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.480292" level="INFO">${product} = {'id': 2, 'store_id': 1, 'name': 'NW Softshell Jacket', 'description': 'Wind-resistant layer for cool weather.', 'price_cents': 12999, 'is_active': True, 'stock_quantity': 23}</msg>
 <var>${product}</var>
 <arg>customer</arg>
 <arg>${customer_store}</arg>
 <doc>Return an in-stock catalog item, creating one when the shelf is empty.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.816844" elapsed="0.003722"/>
+<status status="PASS" start="2026-12-01T21:49:15.475390" elapsed="0.004925"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.820766" level="INFO">${customer_product_id} = 2</msg>
+<msg time="2026-12-01T21:49:15.480542" level="INFO">${customer_product_id} = 2</msg>
 <var>${customer_product_id}</var>
 <arg>${product}[id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.820665" elapsed="0.000113"/>
+<status status="PASS" start="2026-12-01T21:49:15.480408" elapsed="0.000152"/>
 </kw>
 <kw name="Checkout Product For Customer" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.829483" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 201 Created"</msg>
-<msg time="2026-11-30T14:13:14.829699" level="INFO">${checkout} = {'order': {'id': 11, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': 'E2E Purchase Way...</msg>
+<msg time="2026-12-01T21:49:15.491716" level="INFO">HTTP Request: POST http://localhost:8000/api/v1/stores/1/orders/checkout "HTTP/1.1 201 Created"</msg>
+<msg time="2026-12-01T21:49:15.491977" level="INFO">${checkout} = {'order': {'id': 11, 'store_id': 1, 'customer_user_id': 5, 'status': 'pending', 'customer_email': 'customer1@example.com', 'customer_full_name': 'Carla Customer', 'shipping_address': 'E2E Purchase Way...</msg>
 <var>${checkout}</var>
 <arg>${customer_store}</arg>
 <arg>${customer_product_id}</arg>
 <arg>1</arg>
-<status status="PASS" start="2026-11-30T14:13:14.820830" elapsed="0.008888"/>
+<status status="PASS" start="2026-12-01T21:49:15.480637" elapsed="0.011364"/>
 </kw>
 <kw name="Set Variable" owner="BuiltIn">
-<msg time="2026-11-30T14:13:14.829910" level="INFO">${order_id} = 11</msg>
+<msg time="2026-12-01T21:49:15.492239" level="INFO">${order_id} = 11</msg>
 <var>${order_id}</var>
 <arg>${checkout}[order][id]</arg>
 <doc>Returns the given values which can then be assigned to a variables.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.829804" elapsed="0.000119"/>
+<status status="PASS" start="2026-12-01T21:49:15.492098" elapsed="0.000160"/>
 </kw>
 <if>
 <branch type="IF" condition="${store_id} == ${customer_store}">
 <kw name="Update Order Status" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.837312" level="INFO">HTTP Request: PATCH http://localhost:8000/api/v1/orders/11/status "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.501692" level="INFO">HTTP Request: PATCH http://localhost:8000/api/v1/orders/11/status "HTTP/1.1 200 OK"</msg>
 <arg>store_owner_primary</arg>
 <arg>${order_id}</arg>
 <arg>confirmed</arg>
-<status status="PASS" start="2026-11-30T14:13:14.830125" elapsed="0.007344"/>
+<status status="PASS" start="2026-12-01T21:49:15.492516" elapsed="0.009403"/>
 </kw>
 <kw name="Last Api Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.837547" elapsed="0.000104"/>
+<status status="PASS" start="2026-12-01T21:49:15.502016" elapsed="0.000101"/>
 </kw>
-<status status="PASS" start="2026-11-30T14:13:14.829990" elapsed="0.007684"/>
+<status status="PASS" start="2026-12-01T21:49:15.492343" elapsed="0.009804"/>
 </branch>
-<status status="PASS" start="2026-11-30T14:13:14.829967" elapsed="0.007731"/>
+<status status="PASS" start="2026-12-01T21:49:15.492317" elapsed="0.009859"/>
 </if>
 <kw name="Web Login As Persona" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.896621" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
-<msg time="2026-11-30T14:13:14.910965" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.571389" level="INFO">HTTP Request: POST http://localhost:8080/login "HTTP/1.1 303 See Other"</msg>
+<msg time="2026-12-01T21:49:15.590610" level="INFO">HTTP Request: GET http://localhost:8080/dashboard "HTTP/1.1 200 OK"</msg>
 <arg>store_owner_primary</arg>
 <doc>Authenticate via the Jinja login form and land on the dashboard.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.837756" elapsed="0.073445"/>
+<status status="PASS" start="2026-12-01T21:49:15.502252" elapsed="0.088678"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.929171" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.614917" level="INFO">HTTP Request: GET http://localhost:8080/stores/1 "HTTP/1.1 200 OK"</msg>
 <arg>/stores/${store_id}</arg>
-<status status="PASS" start="2026-11-30T14:13:14.911334" elapsed="0.018054"/>
+<status status="PASS" start="2026-12-01T21:49:15.591081" elapsed="0.024077"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.929489" elapsed="0.000122"/>
+<status status="PASS" start="2026-12-01T21:49:15.615273" elapsed="0.000122"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>${product}[name]</arg>
-<status status="PASS" start="2026-11-30T14:13:14.929671" elapsed="0.000094"/>
+<status status="PASS" start="2026-12-01T21:49:15.615477" elapsed="0.000124"/>
 </kw>
 <kw name="Web Open Path" owner="EcommerceLibrary">
-<msg time="2026-11-30T14:13:14.948687" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
+<msg time="2026-12-01T21:49:15.640847" level="INFO">HTTP Request: GET http://localhost:8080/stores/1/orders "HTTP/1.1 200 OK"</msg>
 <arg>/stores/${store_id}/orders</arg>
-<status status="PASS" start="2026-11-30T14:13:14.929812" elapsed="0.019083"/>
+<status status="PASS" start="2026-12-01T21:49:15.615673" elapsed="0.025440"/>
 </kw>
 <kw name="Last Web Status Should Be" owner="EcommerceLibrary">
 <arg>200</arg>
-<status status="PASS" start="2026-11-30T14:13:14.948983" elapsed="0.000092"/>
+<status status="PASS" start="2026-12-01T21:49:15.641208" elapsed="0.000111"/>
 </kw>
 <kw name="Last Web Body Should Contain" owner="EcommerceLibrary">
 <arg>Orders</arg>
-<status status="PASS" start="2026-11-30T14:13:14.949178" elapsed="0.000057"/>
+<status status="PASS" start="2026-12-01T21:49:15.641449" elapsed="0.000086"/>
 </kw>
 <tag>e2e</tag>
 <tag>feature:catalog</tag>
 <tag>persona:store_owner</tag>
-<status status="PASS" start="2026-11-30T14:13:14.799134" elapsed="0.150181"/>
+<status status="PASS" start="2026-12-01T21:49:15.452293" elapsed="0.189344"/>
 </test>
 <doc>Store-owner catalog and order management journeys.</doc>
-<status status="PASS" start="2026-11-30T14:13:14.798004" elapsed="0.151541"/>
+<status status="PASS" start="2026-12-01T21:49:15.450820" elapsed="0.191132"/>
 </suite>
 <doc>E2E suite root: require a healthy seeded API + web stack.</doc>
-<status status="PASS" start="2026-11-30T14:13:13.796747" elapsed="1.153185"/>
+<status status="PASS" start="2026-12-01T21:49:14.239558" elapsed="1.403006"/>
 </suite>
 <statistics>
 <total>
